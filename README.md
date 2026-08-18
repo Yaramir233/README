@@ -1,14 +1,19 @@
-# 🛡️ API Security Scanner
+# FastAPI JWT Auth
 
-Автоматизированный сканер безопасности API для банковских систем с поддержкой ГОСТ.
+Простой REST API с регистрацией и авторизацией через JWT.
 
-## 🚀 Быстрый старт
+## Стек
+- Python 3.11
+- FastAPI
+- JWT (PyJWT)
+- PostgreSQL (или SQLite, если на нём)
 
-### Требования
-- Java 17+
-- Maven 3.6+
+## Как запустить
+1. Установить зависимости: `pip install -r requirements.txt`
+2. Запустить: `uvicorn main:app --reload`
+3. Открыть документацию: `http://localhost:8000/docs`
 
-### Установка
-bash git clone https://github.com/your-username/apisec-scanner.git     
-cd apisec-scanner  
-mvn clean package
+## Эндпоинты
+- `POST /register` — регистрация нового пользователя
+- `POST /login` — получение JWT-токена
+- `GET /protected` — защищённый маршрут (требуется токен)
